@@ -21,7 +21,7 @@ export function HeroSection() {
           </Text>
           <div className={styles.actions}>
             <Button asChild variant="primary" size="lg">
-              <Link href="/bastet">{t('explore')}</Link>
+              <Link href="/bastet-ui">{t('explore')}</Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
               <a href="#work">{t('work')}</a>

@@ -8,7 +8,7 @@ This project is built using a highly modular and scalable architecture:
 
 - **Framework:** [Next.js 16 (App Router)](https://nextjs.org/) for server-side rendering, static site generation, and optimized routing.
 - **Language:** TypeScript for end-to-end type safety.
-- **Design System:** [`@darcysm/bastet-ui`](https://www.npmjs.com/package/@darcysm/bastet-ui), **my own custom React component library designed and engineered entirely from scratch**. It pairs Radix UI primitives with its own token engine and ships six themes. The `/bastet` page lets visitors build a theme that restyles the whole site, try components, and read the architecture decisions.
+- **Design System:** [`@darcysm/bastet-ui`](https://www.npmjs.com/package/@darcysm/bastet-ui), **my own custom React component library designed and engineered entirely from scratch**. It pairs Radix UI primitives with its own token engine and ships six themes. The `/bastet-ui` page lets visitors build a theme that restyles the whole site, try components, and read the architecture decisions.
 - **Internationalization (i18n):** `next-intl` for seamless bilingual support (English / Spanish) via dynamic routing (`/[locale]`).
 - **Forms & Validation:** `react-hook-form` paired with `zod` for robust, type-safe client-side validation.
 - **Package Manager:** `bun` for lightning-fast dependency resolution and script execution.

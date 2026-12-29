@@ -47,7 +47,10 @@ export function ThemeStudio() {
   ] as const;
 
   const code = customTheme
-    ? `const myTheme = ${JSON.stringify(customTheme, null, 2).replace(/^(\s+)"(\w+)":/gm, '$1$2:')};
+    ? `import { BstThemeProvider, type BstSeedTokens } from '@darcysm/bastet-ui';
+import '@darcysm/bastet-ui/styles.css';
+
+const myTheme: BstSeedTokens = ${JSON.stringify(customTheme, null, 2).replace(/^(\s+)"(\w+)":/gm, '$1$2:')};
 
 <BstThemeProvider theme={myTheme}>
   <App />

@@ -19,7 +19,7 @@ export function BastetSection() {
           <Text size="lg" noMargin className={styles.bandText}>{t('description')}</Text>
           <div className={styles.actions}>
             <Button asChild variant="primary" size="lg">
-              <Link href="/bastet">{t('cta')}</Link>
+              <Link href="/bastet-ui">{t('cta')}</Link>
             </Button>
           </div>
         </div>

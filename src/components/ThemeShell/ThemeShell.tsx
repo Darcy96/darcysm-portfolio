@@ -57,7 +57,7 @@ export function ThemeShell({ children, initialTheme, initialPerformanceMode }: T
               </Link>
             }
             links={[
-              { label: 'Bastet UI', href: '/bastet' },
+              { label: 'Bastet UI', href: '/bastet-ui' },
               { label: t('work'), href: '/#work' },
               { label: t('contact'), href: '/#contact' },
             ]}
