@@ -1,16 +1,9 @@
 {
   "Hero": {
-    "title1": "Desarrolladora de software",
-    "title2": "Frontend",
-    "description": "Especializada en arquitectura web escalable, sistemas de diseño y interfaces de alto rendimiento. Con más de 5 años de experiencia profesional en la construcción de aplicaciones robustas utilizando Next.js, TypeScript y GraphQL. Creadora de Bastet UI — mostrando arquitectura avanzada multi-tema y diseño de componentes modernos.",
-    "explore": "Ver experiencia",
-    "contact": "Contactar",
-    "card1Title": "Bastet UI Core",
-    "card1Desc": "Sistemas de diseño avanzados, arquitectura multi-tema y componentes reutilizables.",
-    "card1Btn": "Ver Documentación",
-    "card2": "Multi-Tema 💖",
-    "projectsTitle": "Proyectos Destacados",
-    "projectsDesc": "Un vistazo a mis últimos trabajos construidos con tecnologías modernas."
+    "title": "Desarrolladora frontend especializada en sistemas de diseño",
+    "description": "Más de 5 años creando productos con Next.js, TypeScript y GraphQL. Este sitio está hecho con Bastet UI, mi propia librería: abre una puerta y cambiará por completo.",
+    "explore": "Explorar Bastet UI",
+    "work": "Ver mi trabajo"
   },
   "About": {
     "title": "Sobre mí",
@@ -87,7 +80,152 @@
     "sending": "Enviando...",
     "toast": {
       "success": "¡Mensaje enviado con éxito! Te responderé pronto.",
-      "error": "Algo salió mal. Inténtalo de nuevo más tarde."
+      "error": "Algo salió mal. Inténtalo de nuevo más tarde.",
+      "copied": "Correo copiado"
+    },
+    "or": "o"
+  },
+  "Meta": {
+    "homeTitle": "Darcy Solarte M. | Desarrolladora frontend",
+    "homeDescription": "Desarrolladora frontend especializada en sistemas de diseño. Creadora de Bastet UI.",
+    "bastetTitle": "Bastet UI | Librería de componentes React multi-tema",
+    "bastetDescription": "Crea un tema en vivo, prueba los componentes y conoce las decisiones de arquitectura detrás de Bastet UI."
+  },
+  "Nav": {
+    "work": "Trabajo",
+    "contact": "Contacto",
+    "skip": "Saltar al contenido principal",
+    "madeWith": "Creado con Bastet UI"
+  },
+  "Wall": {
+    "label": "Temas de Bastet UI",
+    "badge": "Componentes reales",
+    "inputLabel": "Campo de ejemplo",
+    "placeholder": "Escribe algo",
+    "primary": "Lanzar aviso",
+    "secondary": "Otro aviso",
+    "toast": "Este aviso también lleva el tema activo",
+    "themes": {
+      "light": {
+        "name": "Light",
+        "description": "La base neutra: Inter, azul y esquinas de 8px."
+      },
+      "dark": {
+        "name": "Dark",
+        "description": "La misma base de noche, con superficies y estados propios."
+      },
+      "oriental": {
+        "name": "Oriental",
+        "description": "Papel de arroz, tinta terracota y tarjetas asimétricas como un pergamino."
+      },
+      "black-metal": {
+        "name": "Black Metal",
+        "description": "Letra gótica, blanco hueso y ninguna esquina redondeada."
+      },
+      "pink": {
+        "name": "Pink",
+        "description": "Formas de burbuja, Fredoka y botones que rebotan."
+      },
+      "white-city": {
+        "name": "Ciudad Blanca",
+        "description": "Un tributo a Popayán, la ciudad donde vivo: cal, teja y hierro forjado."
+      }
+    }
+  },
+  "Bastet": {
+    "title": "Bastet UI, mi librería de componentes",
+    "description": "La diseñé y construí desde cero, y está publicada en npm. En su página puedes crear tu propio tema y ver cómo se lo pone este sitio.",
+    "cta": "Crear un tema",
+    "factComponents": "familias de componentes, de Button a Modal",
+    "factThemes": "temas con tipografía, forma y movimiento propios",
+    "factCode": "solo código: los componentes no cambian entre temas",
+    "pageDescription": "Librería de componentes React con primitivas de Radix UI y un motor de tokens propio. Un proveedor, seis temas incluidos y los que tú quieras crear.",
+    "docs": "Referencia en Storybook",
+    "npm": "npm",
+    "github": "Código en GitHub"
+  },
+  "Studio": {
+    "title": "Crea un tema y míralo en todo el sitio",
+    "description": "Cinco valores bastan. Bastet UI resuelve el resto de los tokens y los aplica a esta página, incluido el menú.",
+    "recipes": {
+      "terminal": "Terminal",
+      "mango": "Mango",
+      "deepSea": "Mar profundo"
+    },
+    "reset": "Volver al tema anterior",
+    "colorPrimary": "Color primario",
+    "colorBgBase": "Fondo",
+    "colorTextBase": "Texto",
+    "radius": "Radio: {value}px",
+    "font": "Tipografía",
+    "presetFont": "La del tema",
+    "checks": {
+      "text": "Texto sobre fondo",
+      "button": "Texto del botón"
+    },
+    "pass": "Cumple AA",
+    "fail": "No llega a AA",
+    "copy": "Copiar código",
+    "copied": "Código copiado",
+    "copyFailed": "No se pudo copiar. Selecciona el código y cópialo a mano.",
+    "sample": {
+      "badge": "Nuevo",
+      "badge2": "Beta",
+      "title": "Tu tema en componentes reales",
+      "text": "Mueve un control y observa los botones, los campos y las tarjetas.",
+      "label": "Correo",
+      "placeholder": "tu@correo.com",
+      "primary": "Guardar",
+      "secondary": "Cancelar",
+      "ghost": "Más tarde"
+    }
+  },
+  "Playground": {
+    "title": "Prueba los componentes",
+    "description": "Cambia las props y copia el JSX resultante.",
+    "choose": "Elegir componente",
+    "none": "Ninguno"
+  },
+  "Decisions": {
+    "title": "Decisiones de arquitectura",
+    "engine": {
+      "title": "De Ant Design a un motor de tokens propio",
+      "problem": "La primera versión dependía de Ant Design para los tokens, así que cada proyecto que usaba la librería también cargaba con él.",
+      "decision": "En la 0.2.0 lo reemplacé por primitivas de Radix, que resuelven la interacción accesible, y por un motor propio que completa un tema a partir de pocos valores."
+    },
+    "portals": {
+      "title": "Temas que sobreviven a los portales",
+      "problem": "Modales, menús y tooltips se montan en el body, fuera del contenedor del tema, y ahí pierden sus variables CSS.",
+      "decision": "Una sola función genera las variables para el árbol principal y para cada portal. Añadir un token nuevo lo lleva a todas partes."
+    },
+    "motion": {
+      "title": "El movimiento es opcional",
+      "problem": "Los temas tienen microinteracciones propias, pero no todas las personas ni todos los equipos las toleran bien.",
+      "decision": "El proveedor acepta un modo de rendimiento. En automático respeta la preferencia del sistema; también se puede fijar, como hace el selector ECO de este sitio."
+    }
+  },
+  "Work": {
+    "title": "Trabajo seleccionado",
+    "description": "Tres sistemas que ayudé a construir. Son productos privados, así que los muestro con esquemas.",
+    "challenge": "El reto",
+    "solution": "Lo que hice",
+    "tenant": {
+      "company": "Dacodes, 2025 a hoy",
+      "title": "Una plataforma para muchas federaciones deportivas",
+      "challenge": "Cada federación en México necesitaba su propia marca sin mantener una aplicación distinta para cada una.",
+      "solution": "Implementé la detección de dominio en middleware, que carga logos, colores y contenido por federación, y el panel desde el que se administran afiliados, landing pages y cupones."
+    },
+    "editor": {
+      "company": "Dacodes, 2025 a hoy",
+      "title": "Un editor visual de credenciales",
+      "challenge": "Las federaciones necesitaban diseñar sus credenciales de afiliación, con varias caras, en un editor visual.",
+      "solution": "Lideré técnicamente un editor WYSIWYG de arrastrar y soltar, con diseño de varias caras y sincronización de plantillas."
+    },
+    "atomic": {
+      "company": "Fortex Design, 2022 a 2025",
+      "title": "Un sistema de componentes para todo el equipo",
+      "challenge": "Una aplicación de gestión de proyectos de telecomunicaciones, entre Notion y Jira, necesitaba una base de interfaz común.",
+      "solution": "Lideré la creación y estandarización del sistema con Atomic Design, y revisé los pull requests para cuidar la calidad del código."
     }
   }
 }

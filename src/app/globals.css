@@ -36,3 +36,25 @@ body {
   top: 0;
   left: 0;
 }
+
+/* ─── Legibility ───────────────────────────────────────────────
+   Blackletter and all-caps faces stay on headings and buttons;
+   running text and fields get a face people can actually read. */
+.bst-theme-root[data-theme='black-metal'] main :is(p, li, dd, label, input, textarea, [role='combobox']),
+.bst-theme-root[data-theme='white-city'] main :is(p, li, dd, label, input, textarea, [role='combobox']) {
+  font-family: 'Noto Serif', Georgia, serif !important;
+}
+
+/* ─── Theme change reveal (see lib/viewTransition.ts) ───────── */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 550ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@keyframes theme-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}

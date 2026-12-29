@@ -1,16 +1,9 @@
 {
   "Hero": {
-    "title1": "Frontend Software",
-    "title2": "Engineer",
-    "description": "Specializing in scalable web architecture, design systems, and high-performance interfaces. With 5+ years of professional experience building robust applications using Next.js, TypeScript, and GraphQL. Creator of Bastet UI — showcasing advanced multi-theme architecture and modern component design",
-    "explore": "View Experience",
-    "contact": "Get in touch",
-    "card1Title": "Bastet UI Core",
-    "card1Desc": "Advanced design systems, multi-theme architecture, and reusable components.",
-    "card1Btn": "View Docs",
-    "card2": "Multi-Theme 💖",
-    "projectsTitle": "Selected Projects",
-    "projectsDesc": "A glimpse of my latest work built with modern technologies."
+    "title": "Front-end engineer specializing in design systems",
+    "description": "5+ years building products with Next.js, TypeScript and GraphQL. This site runs on Bastet UI, my own component library: open a door and all of it changes.",
+    "explore": "Explore Bastet UI",
+    "work": "See my work"
   },
   "About": {
     "title": "About Me",
@@ -87,7 +80,152 @@
     "sending": "Sending...",
     "toast": {
       "success": "Message sent successfully! I'll get back to you soon.",
-      "error": "Something went wrong. Please try again later."
+      "error": "Something went wrong. Please try again later.",
+      "copied": "Email copied"
+    },
+    "or": "or"
+  },
+  "Meta": {
+    "homeTitle": "Darcy Solarte M. | Front-end engineer",
+    "homeDescription": "Front-end engineer specializing in design systems. Creator of Bastet UI.",
+    "bastetTitle": "Bastet UI | Multi-theme React component library",
+    "bastetDescription": "Build a theme live, try the components, and read the architecture decisions behind Bastet UI."
+  },
+  "Nav": {
+    "work": "Work",
+    "contact": "Contact",
+    "skip": "Skip to main content",
+    "madeWith": "Made with Bastet UI"
+  },
+  "Wall": {
+    "label": "Bastet UI themes",
+    "badge": "Live components",
+    "inputLabel": "Sample field",
+    "placeholder": "Type something",
+    "primary": "Fire a toast",
+    "secondary": "Another one",
+    "toast": "This toast wears the active theme too",
+    "themes": {
+      "light": {
+        "name": "Light",
+        "description": "The neutral base: Inter, blue, and 8px corners."
+      },
+      "dark": {
+        "name": "Dark",
+        "description": "The same base at night, with its own surfaces and states."
+      },
+      "oriental": {
+        "name": "Oriental",
+        "description": "Rice paper, terracotta ink, and asymmetric cards that echo a scroll."
+      },
+      "black-metal": {
+        "name": "Black Metal",
+        "description": "Blackletter, bone white, and not a single rounded corner."
+      },
+      "pink": {
+        "name": "Pink",
+        "description": "Bubble shapes, Fredoka, and buttons that bounce."
+      },
+      "white-city": {
+        "name": "Ciudad Blanca",
+        "description": "A tribute to Popayán, the city where I live: whitewash, roof tile, and wrought iron."
+      }
+    }
+  },
+  "Bastet": {
+    "title": "Bastet UI, my component library",
+    "description": "I designed and built it from scratch, and it is published on npm. On its page you can make your own theme and watch this site put it on.",
+    "cta": "Make a theme",
+    "factComponents": "component families, from Button to Modal",
+    "factThemes": "themes with their own type, shape and motion",
+    "factCode": "codebase: components stay the same across themes",
+    "pageDescription": "A React component library on Radix UI primitives with its own token engine. One provider, six built-in themes, and any you care to make.",
+    "docs": "Storybook reference",
+    "npm": "npm",
+    "github": "Source on GitHub"
+  },
+  "Studio": {
+    "title": "Make a theme and see it across the site",
+    "description": "Five values are enough. Bastet UI resolves the remaining tokens and applies them to this page, menu included.",
+    "recipes": {
+      "terminal": "Terminal",
+      "mango": "Mango",
+      "deepSea": "Deep sea"
+    },
+    "reset": "Back to the previous theme",
+    "colorPrimary": "Primary color",
+    "colorBgBase": "Background",
+    "colorTextBase": "Text",
+    "radius": "Radius: {value}px",
+    "font": "Typeface",
+    "presetFont": "From the theme",
+    "checks": {
+      "text": "Text on background",
+      "button": "Button text"
+    },
+    "pass": "Passes AA",
+    "fail": "Below AA",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "copyFailed": "Could not copy. Select the code and copy it by hand.",
+    "sample": {
+      "badge": "New",
+      "badge2": "Beta",
+      "title": "Your theme on live components",
+      "text": "Move a control and watch the buttons, fields and cards.",
+      "label": "Email",
+      "placeholder": "you@example.com",
+      "primary": "Save",
+      "secondary": "Cancel",
+      "ghost": "Later"
+    }
+  },
+  "Playground": {
+    "title": "Try the components",
+    "description": "Change the props and copy the resulting JSX.",
+    "choose": "Choose a component",
+    "none": "None"
+  },
+  "Decisions": {
+    "title": "Architecture decisions",
+    "engine": {
+      "title": "From Ant Design to my own token engine",
+      "problem": "The first version relied on Ant Design for its tokens, so every project using the library had to carry it too.",
+      "decision": "In 0.2.0 I replaced it with Radix primitives, which handle accessible interaction, and an engine of my own that completes a theme from a few values."
+    },
+    "portals": {
+      "title": "Themes that survive portals",
+      "problem": "Modals, menus and tooltips mount on the body, outside the theme container, where they lose its CSS variables.",
+      "decision": "A single function builds the variables for the main tree and for every portal. Adding a token carries it everywhere."
+    },
+    "motion": {
+      "title": "Motion is optional",
+      "problem": "Themes have their own micro-interactions, but not every person or device handles them well.",
+      "decision": "The provider takes a performance mode. On auto it follows the system preference; it can also be pinned, as the ECO switch on this site does."
+    }
+  },
+  "Work": {
+    "title": "Selected work",
+    "description": "Three systems I helped build. They are private products, so I show them as diagrams.",
+    "challenge": "The challenge",
+    "solution": "What I did",
+    "tenant": {
+      "company": "Dacodes, 2025 to now",
+      "title": "One platform for many sports federations",
+      "challenge": "Each federation in Mexico needed its own brand without a separate application to maintain for each.",
+      "solution": "I implemented domain detection in middleware, which loads logos, colors and content per federation, and the admin panel for affiliates, landing pages and coupons."
+    },
+    "editor": {
+      "company": "Dacodes, 2025 to now",
+      "title": "A visual credential editor",
+      "challenge": "Federations needed to design their own multi-sided membership credentials in a visual editor.",
+      "solution": "I was the technical lead for a drag-and-drop WYSIWYG editor with multi-sided layouts and template synchronization."
+    },
+    "atomic": {
+      "company": "Fortex Design, 2022 to 2025",
+      "title": "A component system for the whole team",
+      "challenge": "A telecom project management app, somewhere between Notion and Jira, needed a shared interface foundation.",
+      "solution": "I led the creation and standardization of the system using Atomic Design, and reviewed pull requests to protect code quality."
     }
   }
 }

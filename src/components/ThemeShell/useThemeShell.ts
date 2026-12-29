@@ -1,6 +1,25 @@
-import { useState, useEffect } from 'react';
-import type { ThemeName } from '@darcysm/bastet-ui';
+import { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
+import type { BstSeedTokens, ThemeName } from '@darcysm/bastet-ui';
+import { withViewTransition } from '@/lib/viewTransition';
 import { THEME_FAVICON_COLORS } from './constants';
+
+type NavigatorWithConnection = Navigator & {
+  connection?: { saveData?: boolean; effectiveType?: string };
+};
+
+type PerfMode = 'always' | 'never';
+
+/** Reads the OS motion preference and the network. Client only. */
+function detectPerfMode(): PerfMode {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'always';
+  const { connection } = navigator as NavigatorWithConnection;
+  const slow = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+  return slow ? 'always' : 'never';
+}
+
+// Detection runs once; the server snapshot keeps hydration consistent.
+const noSubscription = () => () => {};
+const serverPerfMode = (): PerfMode => 'never';
 
 interface UseThemeShellProps {
   initialTheme?: ThemeName;
@@ -8,28 +27,21 @@ interface UseThemeShellProps {
 }
 
 export function useThemeShell({ initialTheme, initialPerformanceMode }: UseThemeShellProps) {
-  const [activeTheme, setActiveTheme] = useState<ThemeName>(initialTheme || 'light');
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(initialTheme || 'white-city');
+  const [customTheme, setCustomTheme] = useState<BstSeedTokens | null>(null);
   
-  const [perfMode, setPerfMode] = useState<'always' | 'never'>(() => {
-    if (initialPerformanceMode === 'always' || initialPerformanceMode === 'never') return initialPerformanceMode;
-    // Fallback to detecting OS and Network if no cookie
-    if (typeof window !== 'undefined') {
-      // 1. Accessibility: OS prefers reduced motion
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'always';
-      
-      // 2. Network: Data Saver mode or slow connection (2g/3g)
-      const nav = navigator as any;
-      if (nav.connection) {
-        if (nav.connection.saveData) return 'always';
-        if (nav.connection.effectiveType === 'slow-2g' || nav.connection.effectiveType === '2g' || nav.connection.effectiveType === '3g') return 'always';
-      }
-    }
-    return 'never';
-  });
+  // The visitor's explicit choice wins; otherwise follow the device.
+  const [chosenPerfMode, setPerfMode] = useState<PerfMode | null>(
+    initialPerformanceMode === 'always' || initialPerformanceMode === 'never' ? initialPerformanceMode : null,
+  );
+  const detectedPerfMode = useSyncExternalStore(noSubscription, detectPerfMode, serverPerfMode);
+  const perfMode = chosenPerfMode ?? detectedPerfMode;
 
   // Dynamic Favicon Effect
   useEffect(() => {
-    const colors = THEME_FAVICON_COLORS[activeTheme] || THEME_FAVICON_COLORS.light;
+    const colors = customTheme
+      ? { bg: customTheme.colorPrimary, text: customTheme.colorBgBase }
+      : THEME_FAVICON_COLORS[activeTheme] || THEME_FAVICON_COLORS.light;
     
     // Minimalist SVG with "DS"
     const svg = `
@@ -61,13 +73,16 @@ export function useThemeShell({ initialTheme, initialPerformanceMode }: UseTheme
       newLink.href = dataUrl;
       document.head.appendChild(newLink);
     }
-  }, [activeTheme]);
+  }, [activeTheme, customTheme]);
 
-  const handleThemeChange = (theme: ThemeName) => {
-    setActiveTheme(theme);
+  const handleThemeChange = useCallback((theme: ThemeName) => {
+    withViewTransition(() => {
+      setActiveTheme(theme);
+      setCustomTheme(null);
+    }, perfMode !== 'always');
     localStorage.setItem('bst-theme', theme);
     document.cookie = `bst-theme=${theme}; path=/; max-age=31536000`;
-  };
+  }, [perfMode]);
 
   const handlePerfChange = (mode: 'always' | 'never') => {
     setPerfMode(mode);
@@ -76,6 +91,8 @@ export function useThemeShell({ initialTheme, initialPerformanceMode }: UseTheme
 
   return {
     activeTheme,
+    customTheme,
+    setCustomTheme,
     perfMode,
     handleThemeChange,
     handlePerfChange,

@@ -1,31 +1,19 @@
-'use client';
-
 import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutSection } from '@/components/sections/AboutSection';
+import { WorkSection } from '@/components/sections/WorkSection';
+import { BastetSection } from '@/components/sections/BastetSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
+import { AboutSection } from '@/components/sections/AboutSection';
 import { ContactSection } from '@/components/sections/ContactSection';
-
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-
-      {/* Divider */}
-      <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--bst-border)', margin: '40px 0' }} />
-
-      <AboutSection />
-
-      {/* Divider */}
-      <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--bst-border)', margin: '40px 0' }} />
-
+      <BastetSection />
+      <WorkSection />
       <ExperienceSection />
-
-      {/* Divider */}
-      <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--bst-border)', margin: '40px 0' }} />
-
+      <AboutSection />
       <ContactSection />
     </>
   );
 }
-

@@ -59,7 +59,7 @@ export function useContactForm() {
   };
 
   const handleCopyEmail = () => {
-    toast.success('Email copiado al portapapeles');
+    toast.success(t('toast.copied'));
   };
 
   return {

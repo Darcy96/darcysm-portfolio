@@ -1,18 +1,23 @@
 'use client';
 
 import { createContext, useContext } from 'react';
-import type { ThemeName } from '@darcysm/bastet-ui';
+import type { BstSeedTokens, ThemeName } from '@darcysm/bastet-ui';
 
 // ─── Context ──────────────────────────────────────────────────
 
 interface ThemeSwitcherContextValue {
   activeTheme: ThemeName;
+  /** Visitor-made theme. While set, it dresses the whole site instead of `activeTheme`. */
+  customTheme: BstSeedTokens | null;
   setTheme: (theme: ThemeName) => void;
+  setCustomTheme: (theme: BstSeedTokens | null) => void;
 }
 
 export const ThemeSwitcherContext = createContext<ThemeSwitcherContextValue>({
   activeTheme: 'light',
+  customTheme: null,
   setTheme: () => {},
+  setCustomTheme: () => {},
 });
 
 // ─── Hook ─────────────────────────────────────────────────────

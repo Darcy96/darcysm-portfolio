@@ -1,0 +1,88 @@
+.tenants {
+  display: grid;
+  gap: 14px;
+}
+
+.browser {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #222222;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+}
+
+.browser:nth-child(2) { margin-left: 8%; margin-right: -8px; }
+.browser:nth-child(3) { margin-left: 16%; margin-right: -16px; }
+
+.url {
+  display: block;
+  padding: 6px 14px;
+  font: 500 13px/1.4 ui-monospace, monospace;
+}
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+.site i { width: 28px; height: 28px; border-radius: 50%; background: #ffffff; }
+.site b { width: 22%; height: 9px; border-radius: 5px; background: rgb(255 255 255 / 0.75); }
+
+.editor {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-rows: 30px 34px 1fr;
+  gap: 14px 18px;
+  width: min(380px, 100%);
+  aspect-ratio: 1.6;
+  margin: auto;
+  padding: 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.16);
+}
+
+.photo {
+  grid-row: 1 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e4e7ec;
+  display: grid;
+  align-items: end;
+}
+
+.photo svg { width: 100%; display: block; fill: #8a94a3; }
+
+.line { position: relative; border-radius: 6px; background: #d5dae1; }
+
+.selected { outline: 2px solid var(--bst-primary); outline-offset: 5px; transform: translate(10px, 4px); }
+.selected i { position: absolute; width: 9px; height: 9px; background: #ffffff; border: 2px solid var(--bst-primary); }
+.selected i:nth-child(1) { top: -10px; left: -10px; }
+.selected i:nth-child(2) { top: -10px; right: -10px; }
+.selected i:nth-child(3) { bottom: -10px; left: -10px; }
+.selected i:nth-child(4) { bottom: -10px; right: -10px; }
+
+.code { grid-column: 1 / -1; display: flex; gap: 5px; height: 38px; align-self: end; }
+.code span { background: #222222; }
+
+.atomic { display: grid; gap: 14px; justify-items: center; }
+
+.atoms { display: flex; gap: 34px; align-items: center; }
+
+.molecule {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  max-width: 100%;
+  border: 1px solid var(--bst-border);
+  border-radius: var(--bst-radius);
+  background: var(--bst-bg-container);
+}
+
+.dot { width: 40px; height: 40px; border-radius: 50%; background: var(--bst-text-base); }
+.bar { width: 90px; height: 12px; border-radius: 6px; background: var(--bst-text-secondary); }
+.pill { width: 76px; height: 36px; border-radius: var(--bst-radius); background: var(--bst-primary); }
+.arrow { width: 24px; fill: none; stroke: var(--bst-text-base); stroke-width: 2.5; }

@@ -20,9 +20,9 @@ export function ContactSection() {
   } = useContactForm();
 
   return (
-    <section id="contact" style={{ padding: '30px 24px', scrollMarginTop: '80px' }}>
+    <section id="contact" style={{ padding: '88px 24px', scrollMarginTop: '80px' }}>
       <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-        <Heading level={2} highlight align="center" noMargin>
+        <Heading level={2} align="center" noMargin>
           {t('title')}
         </Heading>
         <Text variant="secondary" size="lg" align="center" style={{ marginBottom: '40px', marginTop: '8px' }}>
@@ -30,7 +30,7 @@ export function ContactSection() {
         </Text>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '20px' }}>
             <Input
               label={t('fields.name')}
               placeholder={t('placeholders.name')}
@@ -83,7 +83,7 @@ export function ContactSection() {
         <div style={{ marginTop: '32px', display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-color, var(--bst-border))' }} />
           <Text inline variant="secondary" size="sm" weight="medium">
-            or
+            {t('or')}
           </Text>
           <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-color, var(--bst-border))' }} />
         </div>

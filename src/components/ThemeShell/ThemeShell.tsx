@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { BstThemeProvider, Navbar, Footer, LanguageSwitcher, Heading, Dropdown, Button } from '@darcysm/bastet-ui';
 import type { ThemeName } from '@darcysm/bastet-ui';
 import { ThemeSwitcherContext } from '../ThemeContext';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter, Link } from '@/i18n/routing';
 import { useThemeShell } from './useThemeShell';
 
@@ -24,11 +24,14 @@ export interface ThemeShellProps {
 export function ThemeShell({ children, initialTheme, initialPerformanceMode }: ThemeShellProps) {
   const {
     activeTheme,
+    customTheme,
+    setCustomTheme,
     perfMode,
     handleThemeChange,
     handlePerfChange
   } = useThemeShell({ initialTheme, initialPerformanceMode });
 
+  const t = useTranslations('Nav');
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -36,18 +39,28 @@ export function ThemeShell({ children, initialTheme, initialPerformanceMode }: T
   const contextValue = useMemo(
     () => ({
       activeTheme,
+      customTheme,
       setTheme: handleThemeChange,
+      setCustomTheme,
     }),
-    [activeTheme, handleThemeChange],
+    [activeTheme, customTheme, handleThemeChange, setCustomTheme],
   );
 
   return (
     <ThemeSwitcherContext.Provider value={contextValue}>
-      <BstThemeProvider theme={activeTheme} performanceMode={perfMode}>
+      <BstThemeProvider theme={customTheme ?? activeTheme} performanceMode={perfMode}>
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
           <Navbar
-            brand={<Heading level={5} highlight noMargin>Darcy Solarte M.</Heading>}
-            links={[]}
+            brand={
+              <Link href="/" style={{ textDecoration: 'none' }}>
+                <Heading level={5} highlight noMargin role="presentation">Darcy Solarte M.</Heading>
+              </Link>
+            }
+            links={[
+              { label: 'Bastet UI', href: '/bastet' },
+              { label: t('work'), href: '/#work' },
+              { label: t('contact'), href: '/#contact' },
+            ]}
             renderLink={(link, className, style) => (
               <Link href={link.href as React.ComponentProps<typeof Link>['href']} className={className} style={style}>
                 {link.label}
@@ -96,7 +109,7 @@ export function ThemeShell({ children, initialTheme, initialPerformanceMode }: T
                 </Dropdown.Content>
               </Dropdown>
             }
-            activeTheme={activeTheme}
+            activeTheme={customTheme ? 'light' : activeTheme}
             onThemeChange={handleThemeChange}
             sticky
           />
@@ -110,7 +123,7 @@ export function ThemeShell({ children, initialTheme, initialPerformanceMode }: T
               { platform: 'github', url: 'https://github.com/Darcy96' },
               { platform: 'linkedin', url: 'https://www.linkedin.com/in/darcysolarte96' }
             ]}
-            copyright={`© ${new Date().getFullYear()} Darcysm. Creado con Bastet UI`}
+            copyright={`© ${new Date().getFullYear()} Darcysm. ${t('madeWith')}`}
           />
         </div>
       </BstThemeProvider>
