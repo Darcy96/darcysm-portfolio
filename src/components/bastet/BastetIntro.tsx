@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, CopyPill, Heading, Text } from '@darcysm/bastet-ui';
+import { Button, CopyPill, Heading, Section, Split, Stack, Text } from '@darcysm/bastet-ui';
 import { useTranslations } from 'next-intl';
 import styles from './bastet.module.css';
 
@@ -14,19 +14,21 @@ export function BastetIntro() {
   const t = useTranslations('Bastet');
 
   return (
-    <section className={`${styles.section} ${styles.intro}`}>
-      <Heading level={1} noMargin className={styles.wordmark}>Bastet UI</Heading>
-      <div>
-        <Text size="lg" noMargin>{t('pageDescription')}</Text>
-        <div className={styles.row}>
-          <CopyPill value="npm install @darcysm/bastet-ui" />
-          {LINKS.map(({ key, href }) => (
-            <Button key={key} asChild size="sm" variant="secondary">
-              <a href={href} target="_blank" rel="noreferrer">{t(key)}</a>
-            </Button>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section>
+      <Split ratio="wide-start" align="end">
+        <Heading level={1} noMargin className={styles.wordmark}>Bastet UI</Heading>
+        <Stack gap={20}>
+          <Text size="lg" noMargin>{t('pageDescription')}</Text>
+          <Stack direction="row" gap={10}>
+            <CopyPill value="npm install @darcysm/bastet-ui" />
+            {LINKS.map(({ key, href }) => (
+              <Button key={key} asChild size="sm" variant="secondary">
+                <a href={href} target="_blank" rel="noreferrer">{t(key)}</a>
+              </Button>
+            ))}
+          </Stack>
+        </Stack>
+      </Split>
+    </Section>
   );
 }

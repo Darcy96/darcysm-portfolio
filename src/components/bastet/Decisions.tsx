@@ -1,9 +1,8 @@
 'use client';
 
-import { Heading, Text } from '@darcysm/bastet-ui';
+import { Heading, Section, Split, Stack, Text } from '@darcysm/bastet-ui';
 import { useTranslations } from 'next-intl';
 import { CodeBlock } from './CodeBlock';
-import styles from './bastet.module.css';
 
 /** Excerpts from the bastet-ui source. */
 const DECISIONS = [
@@ -45,18 +44,19 @@ export function Decisions() {
   const t = useTranslations('Decisions');
 
   return (
-    <section className={styles.section}>
-      <Heading level={2} noMargin>{t('title')}</Heading>
-      {DECISIONS.map(({ id, code }) => (
-        <article key={id} className={styles.decision}>
-          <div>
-            <Heading level={3} noMargin>{t(`${id}.title`)}</Heading>
-            <Text noMargin className={styles.lead}>{t(`${id}.problem`)}</Text>
-            <Text noMargin className={styles.lead}>{t(`${id}.decision`)}</Text>
-          </div>
-          <CodeBlock code={code} />
-        </article>
-      ))}
-    </section>
+    <Section title={t('title')}>
+      <Stack gap={56}>
+        {DECISIONS.map(({ id, code }) => (
+          <Split key={id}>
+            <Stack gap={12}>
+              <Heading level={3} noMargin>{t(`${id}.title`)}</Heading>
+              <Text noMargin>{t(`${id}.problem`)}</Text>
+              <Text noMargin>{t(`${id}.decision`)}</Text>
+            </Stack>
+            <CodeBlock code={code} />
+          </Split>
+        ))}
+      </Stack>
+    </Section>
   );
 }

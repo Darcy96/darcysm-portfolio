@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Heading, Text, Input, Textarea, Select, Button, CopyPill } from '@darcysm/bastet-ui';
+import { Section, Split, Text, Input, Textarea, Select, Button, CopyPill } from '@darcysm/bastet-ui';
 import { useContactForm } from './useContactForm';
 
 // ─── ContactSection ───────────────────────────────────────────
@@ -20,17 +20,9 @@ export function ContactSection() {
   } = useContactForm();
 
   return (
-    <section id="contact" style={{ padding: '88px 24px', scrollMarginTop: '80px' }}>
-      <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-        <Heading level={2} align="center" noMargin>
-          {t('title')}
-        </Heading>
-        <Text variant="secondary" size="lg" align="center" style={{ marginBottom: '40px', marginTop: '8px' }}>
-          {t('description')}
-        </Text>
-
+    <Section id="contact" title={t('title')} description={t('description')} align="center" maxWidth={768}>
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '20px' }}>
+          <Split align="start" style={{ gap: 20 }}>
             <Input
               label={t('fields.name')}
               placeholder={t('placeholders.name')}
@@ -44,7 +36,7 @@ export function ContactSection() {
               error={resolveError(errors.email?.message)}
               {...register('email')}
             />
-          </div>
+          </Split>
 
           <div style={{ marginTop: '20px' }}>
             <Select
@@ -95,7 +87,6 @@ export function ContactSection() {
             onCopy={handleCopyEmail}
           />
         </div>
-      </div>
-    </section>
+    </Section>
   );
 }

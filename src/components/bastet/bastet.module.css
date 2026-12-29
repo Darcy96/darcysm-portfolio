@@ -1,85 +1,16 @@
-.section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(40px, 5vw, 72px) clamp(16px, 3vw, 24px);
-}
-
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 24px clamp(24px, 5vw, 72px);
-  align-items: end;
-}
-
-.intro .wordmark {
-  font-size: clamp(3.25rem, 8.5vw, 6.5rem);
-  line-height: 0.95;
+.wordmark {
   white-space: nowrap;
 }
 
-.section .lead {
-  max-width: 62ch;
-  padding-top: 12px;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
+h1.wordmark {
+  font-size: clamp(3.25rem, 8.5vw, 6.5rem);
+  line-height: 0.95;
 }
 
 .swatch {
   width: 20px;
   height: 14px;
   border: 1px solid var(--bst-border);
-}
-
-.workbench {
-  display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 24px 32px;
-  margin-top: 28px;
-}
-
-.workbench > :last-child {
-  grid-column: 1 / -1;
-}
-
-.controls {
-  display: grid;
-  gap: 14px;
-  align-content: start;
-}
-
-.control {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 44px;
-}
-
-.control input[type='color'] {
-  width: 64px;
-  height: 40px;
-  padding: 3px;
-  border: 1px solid var(--bst-border);
-  border-radius: var(--bst-radius);
-  background: none;
-  cursor: pointer;
-}
-
-.control input[type='range'] {
-  width: 130px;
-  accent-color: var(--bst-primary);
-}
-
-.control input[type='checkbox'] {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--bst-primary);
 }
 
 .checks {
@@ -120,51 +51,4 @@
 
 .stage label {
   text-align: left;
-}
-
-.code {
-  position: relative;
-  min-width: 0;
-  border-radius: var(--bst-radius);
-  background: #16181d;
-  color: #eceff4;
-}
-
-.code pre {
-  overflow-x: auto;
-  padding: 20px;
-  font: 400 0.875rem/1.65 ui-monospace, Menlo, Consolas, monospace;
-}
-
-.code button {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-}
-
-.decision {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px clamp(24px, 5vw, 64px);
-  align-items: center;
-  padding: 36px 0;
-}
-
-.decision + .decision {
-  border-top: 1px solid var(--bst-border);
-}
-
-/* Keeps the copy button off the code on narrow screens */
-@media (max-width: 600px) {
-  .code:has(button) pre {
-    padding-top: 60px;
-  }
-}
-
-@media (max-width: 860px) {
-  .intro,
-  .workbench,
-  .decision {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

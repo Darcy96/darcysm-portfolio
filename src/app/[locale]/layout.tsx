@@ -44,13 +44,6 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body>
-        {/* Bastet UI's Ciudad Blanca theme asks for Cinzel, but the package only ships Cinzel Decorative */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- pages-router rule; this is the root layout */}
-        <link
-          rel="stylesheet"
-          precedence="default"
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap"
-        />
         <a href="#main-content" className="skip-link">{t('skip')}</a>
         <NextIntlClientProvider messages={messages}>
           <ThemeShell 

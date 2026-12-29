@@ -86,3 +86,13 @@
 .bar { width: 90px; height: 12px; border-radius: 6px; background: var(--bst-text-secondary); }
 .pill { width: 76px; height: 36px; border-radius: var(--bst-radius); background: var(--bst-primary); }
 .arrow { width: 24px; fill: none; stroke: var(--bst-text-base); stroke-width: 2.5; }
+
+/* Tinted stage behind each drawing */
+.frame {
+  min-height: 300px;
+  padding: 28px;
+  display: grid;
+  align-content: center;
+  border-radius: var(--bst-radius);
+  background: color-mix(in srgb, var(--bst-primary) 14%, var(--bst-bg-base));
+}

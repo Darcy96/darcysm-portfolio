@@ -1,10 +1,9 @@
 'use client';
 
-import { Badge, Button, Card, CardBody, Heading, Input, Select, Text, themes } from '@darcysm/bastet-ui';
+import { Badge, Button, Card, CardBody, ColorInput, contrastRatio, Heading, Input, readableOn, Section, Select, Slider, Split, Stack, Text, themes } from '@darcysm/bastet-ui';
 import type { BstSeedTokens } from '@darcysm/bastet-ui';
 import { useTranslations } from 'next-intl';
 import { useThemeSwitcher } from '@/components/ThemeContext';
-import { contrastRatio, isDarkColor } from '@/lib/contrast';
 import { CodeBlock } from './CodeBlock';
 import styles from './bastet.module.css';
 
@@ -25,11 +24,6 @@ const RECIPES: Record<'terminal' | 'mango' | 'deepSea', Seed> = {
   deepSea: { colorPrimary: '#C2255C', colorBgBase: '#062B3A', colorTextBase: '#E3F8FF', borderRadius: 10, fontFamily: FONTS[0].value },
 };
 
-/** Fills in what follows from the seed, so the library resolves a coherent theme. */
-function toTheme(seed: Seed): BstSeedTokens {
-  return { ...seed, mode: isDarkColor(seed.colorBgBase) ? 'dark' : 'light' };
-}
-
 export function ThemeStudio() {
   const t = useTranslations('Studio');
   const { activeTheme, customTheme, setCustomTheme } = useThemeSwitcher();
@@ -37,10 +31,9 @@ export function ThemeStudio() {
   // The controls always describe what the site is wearing: no local copy to sync.
   const { colorPrimary, colorBgBase, colorTextBase, borderRadius, fontFamily } = customTheme ?? themes[activeTheme];
   const seed: Seed = { colorPrimary, colorBgBase, colorTextBase, borderRadius, fontFamily };
-  const update = (change: Partial<Seed>) => setCustomTheme(toTheme({ ...seed, ...change }));
+  const update = (change: Partial<Seed>) => setCustomTheme({ ...seed, ...change });
 
-  // Black Metal is the only preset whose primary buttons carry dark text.
-  const onPrimary = !customTheme && activeTheme === 'black-metal' ? '#0A0A0A' : '#FFFFFF';
+  const onPrimary = (customTheme ? undefined : themes[activeTheme].colorTextLightSolid) ?? readableOn(colorPrimary);
   const checks = [
     { key: 'text', ratio: contrastRatio(colorTextBase, colorBgBase) },
     { key: 'button', ratio: contrastRatio(onPrimary, colorPrimary) },
@@ -64,85 +57,79 @@ const myTheme: BstSeedTokens = ${JSON.stringify(customTheme, null, 2).replace(/^
     : [{ value: fontFamily, label: t('presetFont') }, ...FONTS];
 
   return (
-    <section className={styles.section}>
-      <Heading level={2} noMargin>{t('title')}</Heading>
-      <Text variant="secondary" size="lg" noMargin className={styles.lead}>{t('description')}</Text>
+    <Section title={t('title')} description={t('description')}>
+      <Stack gap={24}>
+        <Stack direction="row" gap={10}>
+          {(Object.keys(RECIPES) as (keyof typeof RECIPES)[]).map((key) => (
+            <Button key={key} variant="secondary" size="sm" onClick={() => setCustomTheme(RECIPES[key])}>
+              <span className={styles.swatch} style={{ background: `linear-gradient(90deg, ${RECIPES[key].colorBgBase} 50%, ${RECIPES[key].colorPrimary} 50%)` }} />
+              {t(`recipes.${key}`)}
+            </Button>
+          ))}
+          {customTheme && (
+            <Button variant="ghost" size="sm" onClick={() => setCustomTheme(null)}>{t('reset')}</Button>
+          )}
+        </Stack>
 
-      <div className={styles.row}>
-        {(Object.keys(RECIPES) as (keyof typeof RECIPES)[]).map((key) => (
-          <Button key={key} variant="secondary" size="sm" onClick={() => setCustomTheme(toTheme(RECIPES[key]))}>
-            <span className={styles.swatch} style={{ background: `linear-gradient(90deg, ${RECIPES[key].colorBgBase} 50%, ${RECIPES[key].colorPrimary} 50%)` }} />
-            {t(`recipes.${key}`)}
-          </Button>
-        ))}
-        {customTheme && (
-          <Button variant="ghost" size="sm" onClick={() => setCustomTheme(null)}>{t('reset')}</Button>
-        )}
-      </div>
-
-      <div className={styles.workbench}>
-        <div className={styles.controls}>
-          {COLORS.map((key) => (
-            <label key={key} className={styles.control} htmlFor={`studio-${key}`}>
-              {t(key)}
-              <input
+        <Split ratio="sidebar" align="start">
+          <Stack gap={14}>
+            {COLORS.map((key) => (
+              <ColorInput
+                key={key}
                 id={`studio-${key}`}
-                type="color"
+                label={t(key)}
                 value={seed[key].toLowerCase()}
                 onChange={(e) => update({ [key]: e.target.value.toUpperCase() })}
               />
-            </label>
-          ))}
-          <label className={styles.control} htmlFor="studio-radius">
-            {t('radius', { value: borderRadius })}
-            <input
+            ))}
+            <Slider
               id="studio-radius"
-              type="range"
+              label={t('radius', { value: borderRadius })}
               min={0}
               max={28}
               value={borderRadius}
               onChange={(e) => update({ borderRadius: Number(e.target.value) })}
             />
-          </label>
-          <Select
-            id="studio-font"
-            label={t('font')}
-            options={fontOptions}
-            value={fontFamily}
-            onValueChange={(value) => update({ fontFamily: value })}
-          />
-          <ul className={styles.checks}>
-            {checks.map(({ key, ratio }) => (
-              <li key={key}>
-                <span>{t(`checks.${key}`)}</span>
-                <strong>{ratio.toFixed(1)}:1</strong>
-                <span>{ratio >= 4.5 ? t('pass') : t('fail')}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <Select
+              id="studio-font"
+              label={t('font')}
+              options={fontOptions}
+              value={fontFamily}
+              onValueChange={(value) => update({ fontFamily: value })}
+            />
+            <ul className={styles.checks}>
+              {checks.map(({ key, ratio }) => (
+                <li key={key}>
+                  <span>{t(`checks.${key}`)}</span>
+                  <strong>{ratio.toFixed(1)}:1</strong>
+                  <span>{ratio >= 4.5 ? t('pass') : t('fail')}</span>
+                </li>
+              ))}
+            </ul>
+          </Stack>
 
-        <Card>
-          <CardBody>
-            <div className={styles.sample}>
-              <div className={styles.row} style={{ marginTop: 0 }}>
-                <Badge>{t('sample.badge')}</Badge>
-                <Badge variant="outline">{t('sample.badge2')}</Badge>
+          <Card>
+            <CardBody>
+              <div className={styles.sample}>
+                <Stack direction="row" gap={10}>
+                  <Badge>{t('sample.badge')}</Badge>
+                  <Badge variant="outline">{t('sample.badge2')}</Badge>
+                </Stack>
+                <Heading level={3} noMargin>{t('sample.title')}</Heading>
+                <Text variant="secondary" noMargin>{t('sample.text')}</Text>
+                <Input id="studio-sample" label={t('sample.label')} placeholder={t('sample.placeholder')} />
+                <Stack direction="row" gap={10}>
+                  <Button variant="primary">{t('sample.primary')}</Button>
+                  <Button variant="secondary">{t('sample.secondary')}</Button>
+                  <Button variant="ghost">{t('sample.ghost')}</Button>
+                </Stack>
               </div>
-              <Heading level={3} noMargin>{t('sample.title')}</Heading>
-              <Text variant="secondary" noMargin>{t('sample.text')}</Text>
-              <Input id="studio-sample" label={t('sample.label')} placeholder={t('sample.placeholder')} />
-              <div className={styles.row} style={{ marginTop: 0 }}>
-                <Button variant="primary">{t('sample.primary')}</Button>
-                <Button variant="secondary">{t('sample.secondary')}</Button>
-                <Button variant="ghost">{t('sample.ghost')}</Button>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
+            </CardBody>
+          </Card>
+        </Split>
 
         <CodeBlock code={code} copyable />
-      </div>
-    </section>
+      </Stack>
+    </Section>
   );
 }
