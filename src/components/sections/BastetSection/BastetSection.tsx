@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 
 /** Component families exported by @darcysm/bastet-ui 0.3.0 */
-const COMPONENT_COUNT = 27;
+const COMPONENT_COUNT = 29;
 
 export function BastetSection() {
   const t = useTranslations('Bastet');
