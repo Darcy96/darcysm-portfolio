@@ -1,0 +1,15 @@
+/*
+ * On phones a closed theme is a 60px strip, which would only show the bottom
+ * edge of its scene. Frame the main subject instead (around x=300, y=210 in
+ * every scene) and fade it into the sky, keeping the label area clean.
+ */
+@media (max-width: 720px) {
+  div:has(> button[aria-pressed='false']) > div > svg.art {
+    inset: auto;
+    top: -33px;
+    right: -40px;
+    width: 180px;
+    height: 150px;
+    mask-image: linear-gradient(to right, transparent 8%, #000 40%);
+  }
+}

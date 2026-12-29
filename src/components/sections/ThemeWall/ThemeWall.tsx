@@ -5,6 +5,7 @@ import type { ThemeName } from '@darcysm/bastet-ui';
 import { useTranslations } from 'next-intl';
 import { useThemeSwitcher } from '@/components/ThemeContext';
 import { THEME_ART } from './art';
+import styles from './ThemeWall.module.css';
 
 /**
  * Every Bastet UI theme as a door. Opening one re-themes the entire site,
@@ -30,7 +31,7 @@ export function ThemeWall() {
         borderRadius: token.borderRadius,
       },
       art: (
-        <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMax slice">
+        <svg className={styles.art} viewBox="0 0 600 500" preserveAspectRatio="xMidYMax slice">
           {art.scene}
         </svg>
       ),
